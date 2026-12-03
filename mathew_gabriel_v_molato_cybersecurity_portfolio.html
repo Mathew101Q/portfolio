@@ -1,0 +1,1076 @@
+Here is the updated HTML file with the **ENCRYPTED TRANSMISSION FORM TLS 1.3** section (and its related form submission script) removed:
+
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathew Gabriel V. Molato | IT & Cybersecurity Enthusiast</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp tech/security icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberRed: '#E50914',
+                        cyberBlack: '#080808',
+                        cyberGray: '#252525',
+                        cyberDark: '#121212',
+                        cyberLight: '#FFFFFF'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'red-glow': '0 0 20px rgba(229, 9, 20, 0.45)',
+                        'red-glow-sm': '0 0 12px rgba(229, 9, 20, 0.35)',
+                        'red-glow-lg': '0 0 35px rgba(229, 9, 20, 0.6)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Core Theme Styles */
+        :root {
+            --primary-red: #E50914;
+            --bg-black: #080808;
+            --surface-gray: #252525;
+            --text-white: #FFFFFF;
+        }
+
+        body {
+            background-color: #080808;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle Cyber Grid Overlay */
+        .cyber-grid-bg {
+            background-image: 
+                linear-gradient(to right, rgba(229, 9, 20, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(229, 9, 20, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Glowing Neon Borders & Hover Transitions */
+        .neon-card {
+            background-color: #252525;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.3s ease, 
+                        box-shadow 0.3s ease;
+        }
+
+        .neon-card:hover {
+            transform: translateY(-4px);
+            border-color: #E50914;
+            box-shadow: 0 0 24px rgba(229, 9, 20, 0.32);
+        }
+
+        .neon-btn-primary {
+            background-color: #E50914;
+            color: #FFFFFF;
+            border: 1px solid #E50914;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+            transition: all 0.25s ease;
+        }
+
+        .neon-btn-primary:hover {
+            background-color: #ff0f1b;
+            box-shadow: 0 0 28px rgba(229, 9, 20, 0.75);
+            transform: translateY(-2px);
+        }
+
+        .neon-btn-secondary {
+            background-color: #141414;
+            color: #FFFFFF;
+            border: 1px solid #E50914;
+            box-shadow: inset 0 0 10px rgba(229, 9, 20, 0.15);
+            transition: all 0.25s ease;
+        }
+
+        .neon-btn-secondary:hover {
+            background-color: rgba(229, 9, 20, 0.16);
+            box-shadow: 0 0 22px rgba(229, 9, 20, 0.45), inset 0 0 12px rgba(229, 9, 20, 0.25);
+            transform: translateY(-2px);
+        }
+
+        /* Profile Frame Neon Ring */
+        .profile-neon-ring {
+            box-shadow: 0 0 28px rgba(229, 9, 20, 0.55), inset 0 0 18px rgba(229, 9, 20, 0.35);
+            border: 2px solid #E50914;
+        }
+
+        /* Terminal Cursor Blink */
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s infinite;
+        }
+
+        /* Subtle Pulse for Online Indicator */
+        @keyframes pulseRed {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.75);
+            }
+            50% {
+                box-shadow: 0 0 0 6px rgba(229, 9, 20, 0);
+            }
+        }
+        .status-pulse {
+            animation: pulseRed 2.2s infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #080808;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #252525;
+            border-radius: 4px;
+            border: 1px solid rgba(229, 9, 20, 0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #E50914;
+        }
+
+        /* Reveal on Scroll Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-[#080808] text-white antialiased selection:bg-[#E50914] selection:text-white">
+
+    <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-[#080808]/90 backdrop-blur-md border-b border-[#252525]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20">
+                <!-- Logo / Monogram -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-[#252525] border border-[#E50914] flex items-center justify-center shadow-red-glow-sm group-hover:shadow-red-glow transition-all">
+                        <i class="fa-solid fa-shield-halved text-[#E50914] text-sm"></i>
+                    </div>
+                    <span class="font-mono font-bold text-base sm:text-lg tracking-wider text-white">
+                        MGM <span class="text-[#E50914]">//</span> SEC
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-sm font-medium text-gray-300 hover:text-[#E50914] transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium text-gray-300 hover:text-[#E50914] transition-colors">About</a>
+                    <a href="#skills" class="nav-link text-sm font-medium text-gray-300 hover:text-[#E50914] transition-colors">Skills</a>
+                    <a href="#projects" class="nav-link text-sm font-medium text-gray-300 hover:text-[#E50914] transition-colors">Projects</a>
+                    <a href="#contact" class="nav-link text-sm font-medium text-gray-300 hover:text-[#E50914] transition-colors">Contact</a>
+                </nav>
+
+                <!-- System Status & Mobile Menu Button -->
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#252525]/80 border border-white/10">
+                        <span class="w-2 h-2 rounded-full bg-[#E50914] status-pulse"></span>
+                        <span class="font-mono text-xs text-gray-300">SYS: <span class="text-white font-semibold">ONLINE</span></span>
+                    </div>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Navigation Menu" class="md:hidden p-2.5 rounded-lg bg-[#252525] border border-white/10 text-white hover:border-[#E50914] hover:text-[#E50914] transition-colors">
+                        <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0e0e0e] border-b border-[#252525] px-4 pt-3 pb-5 space-y-2">
+            <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-[#252525] hover:text-[#E50914] transition-colors">Home</a>
+            <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-[#252525] hover:text-[#E50914] transition-colors">About</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-[#252525] hover:text-[#E50914] transition-colors">Skills</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-[#252525] hover:text-[#E50914] transition-colors">Projects</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-200 hover:bg-[#252525] hover:text-[#E50914] transition-colors">Contact</a>
+            <div class="pt-2 px-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#E50914] status-pulse"></span>
+                <span class="font-mono text-xs text-gray-400">SYSTEM STATUS: <span class="text-white">ACTIVE</span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO / HOMEPAGE SECTION ==================== -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden cyber-grid-bg">
+        <!-- Interactive Digital Network Particle Canvas -->
+        <canvas id="network-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
+
+        <!-- Radial Red Ambient Glow -->
+        <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-[#E50914]/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Introduction & CTAs -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <!-- Terminal Prompt Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-lg bg-[#252525]/90 border border-[#E50914]/50 shadow-red-glow-sm">
+                        <span class="text-[#E50914] font-mono text-xs sm:text-sm font-bold">$</span>
+                        <span class="font-mono text-xs sm:text-sm text-gray-200 tracking-wide">root@molato:~# <span class="text-[#E50914]">./init_portfolio.sh</span></span>
+                        <span class="w-2 h-4 bg-[#E50914] inline-block cursor-blink"></span>
+                    </div>
+
+                    <!-- Large Full Name Introduction -->
+                    <div class="space-y-3">
+                        <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-gray-400">
+                            // IDENTITY VERIFIED
+                        </p>
+                        <h1 class="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-black tracking-tight text-white leading-[1.08]">
+                            Mathew Gabriel <br class="hidden sm:inline">
+                            <span class="text-white">V. </span><span class="text-[#E50914] drop-shadow-[0_0_16px_rgba(229,9,20,0.45)]">Molato</span>
+                        </h1>
+                    </div>
+
+                    <!-- Headline -->
+                    <div class="inline-block px-4 py-1.5 rounded-md bg-[#E50914]/15 border-l-4 border-[#E50914]">
+                        <h2 class="font-mono text-sm sm:text-base md:text-lg font-bold tracking-widest text-white">
+                            IT  <span class="text-[#E50914] mx-1">|</span> CYBERSECURITY ENTHUSIAST
+                        </h2>
+                    </div>
+
+                    <!-- Tagline -->
+                    <p class="text-base sm:text-lg md:text-xl text-gray-300 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                        "Exploring IT. Learning Cybersecurity. Building the Future."
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="pt-3 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#projects" class="neon-btn-primary w-full sm:w-auto px-7 py-3.5 rounded-lg font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-terminal text-sm"></i>
+                            <span>Explore My Projects</span>
+                        </a>
+                        <a href="#contact" class="neon-btn-secondary w-full sm:w-auto px-7 py-3.5 rounded-lg font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5">
+                            <i class="fa-solid fa-paper-plane text-sm text-[#E50914]"></i>
+                            <span>Contact Me</span>
+                        </a>
+                        <a href="https://www.facebook.com/mathewgabriel.velasco.1" target="_blank" rel="noopener noreferrer" aria-label="Mathew Gabriel V. Molato Facebook Profile" class="w-full sm:w-auto px-4 py-3.5 rounded-lg bg-[#252525]/90 border border-white/15 hover:border-[#E50914] hover:shadow-red-glow-sm text-white flex items-center justify-center gap-2 transition-all">
+                            <i class="fa-brands fa-facebook-f text-[#E50914] text-base"></i>
+                            <span class="sm:hidden font-mono text-xs">Facebook</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Telemetry Metadata -->
+                    <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-mono text-gray-400">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-lock text-[#E50914]"></i>
+                            <span>NETWORK DEFENSE</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-code text-[#E50914]"></i>
+                            <span>SECURE DEVELOPMENT</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-brands fa-linux text-[#E50914]"></i>
+                            <span>LINUX SYSTEMS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Image with Red Glowing Border & HUD Frame -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative p-5 sm:p-6">
+                        <!-- HUD Corner Brackets -->
+                        <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-[#E50914] rounded-tl-md"></div>
+                        <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-[#E50914] rounded-tr-md"></div>
+                        <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-[#E50914] rounded-bl-md"></div>
+                        <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-[#E50914] rounded-br-md"></div>
+
+                        <!-- Top HUD Label -->
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-[#080808] border border-[#E50914]/60 rounded text-[10px] font-mono tracking-widest text-[#E50914] whitespace-nowrap">
+                            SEC_PROFILE // MGM-01
+                        </div>
+
+                        <!-- Circular Profile Container with Red Glowing Border -->
+                        <div class="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full profile-neon-ring bg-[#141414] p-2 overflow-hidden flex items-center justify-center group">
+                            <!-- Inner Profile Photo Container -->
+                            <div class="w-full h-full rounded-full overflow-hidden bg-gradient-to-b from-[#252525] to-[#080808] relative flex items-center justify-center">
+                                <img 
+                                    src="" 
+                                    alt="Mathew Gabriel V. Molato" 
+                                    class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x400/141414/E50914?text=M.G.V.+MOLATO';"
+                                />
+
+                                <!-- Subtle Bottom Gradient Overlay -->
+                                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-transparent flex items-end justify-center pb-3">
+                                    <span class="font-mono text-[11px] tracking-widest text-gray-300 uppercase">M.G.V. MOLATO</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Floating Status Pill -->
+                        <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-[#252525] border border-[#E50914] shadow-red-glow-sm flex items-center gap-2 whitespace-nowrap">
+                            <span class="w-2 h-2 rounded-full bg-[#E50914] animate-ping"></span>
+                            <span class="font-mono text-[11px] font-semibold text-white">THREAT LEVEL: LOW</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT & TERMINAL BIO SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28 relative border-t border-[#252525]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="mb-14 reveal">
+                <span class="font-mono text-xs sm:text-sm text-[#E50914] tracking-widest uppercase block mb-2">
+                    01 // SYSTEM PROFILE
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    About <span class="text-[#E50914]">Me</span>
+                </h2>
+                <div class="w-20 h-1 bg-[#E50914] mt-4 rounded-full shadow-red-glow-sm"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Terminal Window (7 Columns) -->
+                <div class="lg:col-span-7 reveal">
+                    <div class="rounded-xl overflow-hidden bg-[#111111] border border-[#252525] shadow-2xl">
+                        <!-- Terminal Title Bar -->
+                        <div class="bg-[#252525] px-4 py-3 flex items-center justify-between border-b border-white/10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-[#E50914]"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-gray-600"></span>
+                            </div>
+                            <span class="font-mono text-xs text-gray-300">bash — mathew@cybersec:~</span>
+                            <span class="font-mono text-[11px] text-[#E50914]">UTF-8</span>
+                        </div>
+
+                        <!-- Terminal Body -->
+                        <div class="p-5 sm:p-7 font-mono text-xs sm:text-sm leading-relaxed space-y-4 text-gray-300">
+                            <div>
+                                <span class="text-[#E50914] font-bold">mathew@cybersec:~$</span> <span class="text-white">cat profile.json</span>
+                            </div>
+
+                            <div class="pl-3 border-l-2 border-[#E50914]/60 space-y-2 text-gray-300">
+                                <p>{</p>
+                                <p class="pl-4"><span class="text-[#E50914]">"name"</span>: <span class="text-white">"Mathew Gabriel V. Molato"</span>,</p>
+                                <p class="pl-4"><span class="text-[#E50914]">"role"</span>: <span class="text-white">"IT  & Cybersecurity Enthusiast"</span>,</p>
+                                <p class="pl-4"><span class="text-[#E50914]">"mission"</span>: <span class="text-white">"Exploring IT. Learning Cybersecurity. Building the Future."</span>,</p>
+                                <p class="pl-4"><span class="text-[#E50914]">"summary"</span>: <span class="text-gray-200">"Driven Information Technology dedicated to understanding how modern systems operate, how vulnerabilities emerge, and how to engineer resilient digital defenses. Passionate about network security, Linux administration, ethical hacking fundamentals, and building clean, security-first software."</span>,</p>
+                                <p class="pl-4"><span class="text-[#E50914]">"currently_exploring"</span>: [</p>
+                                <p class="pl-8 text-white">"Network Traffic Analysis & Packet Inspection",</p>
+                                <p class="pl-8 text-white">"Web Application Security (OWASP Top 10)",</p>
+                                <p class="pl-8 text-white">"Python Security Automation & Bash Scripting"</p>
+                                <p class="pl-4">]</p>
+                                <p>}</p>
+                            </div>
+
+                            <div class="pt-2 flex items-center gap-2">
+                                <span class="text-[#E50914] font-bold">mathew@cybersec:~$</span>
+                                <span class="text-gray-400">awaiting_command</span>
+                                <span class="w-2 h-4 bg-[#E50914] inline-block cursor-blink"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Side: 3 Core Focus Pillars (5 Columns) -->
+                <div class="lg:col-span-5 space-y-5 reveal">
+                    <!-- Pillar 1 -->
+                    <div class="neon-card rounded-xl p-6 border-l-4 border-l-[#E50914]">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-shield text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-1.5">Defensive & Offensive Mindset</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Studying vulnerability assessment, network protocols, and ethical security testing to proactively identify and mitigate system weaknesses.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 2 -->
+                    <div class="neon-card rounded-xl p-6 border-l-4 border-l-[#E50914]">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-laptop-code text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-1.5">Security-First Development</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Writing clean, maintainable code in Python, JavaScript, and Bash with strong attention to authentication, data integrity, and input validation.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillar 3 -->
+                    <div class="neon-card rounded-xl p-6 border-l-4 border-l-[#E50914]">
+                        <div class="flex items-start gap-4">
+                            <div class="w-11 h-11 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-server text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-white mb-1.5">Continuous Lab Practice</h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Hands-on experimentation in virtualized Linux environments, practicing server hardening, firewall rules, and Capture The Flag (CTF) challenges.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TECHNICAL ARSENAL / SKILLS SECTION ==================== -->
+    <section id="skills" class="py-20 sm:py-28 bg-[#0c0c0c] border-t border-[#252525]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="mb-14 reveal">
+                <span class="font-mono text-xs sm:text-sm text-[#E50914] tracking-widest uppercase block mb-2">
+                    02 // TECHNICAL ARSENAL
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Skills & <span class="text-[#E50914]">Capabilities</span>
+                </h2>
+                <div class="w-20 h-1 bg-[#E50914] mt-4 rounded-full shadow-red-glow-sm"></div>
+            </div>
+
+            <!-- 3 Categorized Skill Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Category 1: Cybersecurity & Defense -->
+                <div class="neon-card rounded-xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#080808] border border-[#E50914] flex items-center justify-center shadow-red-glow-sm">
+                                <i class="fa-solid fa-shield-virus text-[#E50914] text-xl"></i>
+                            </div>
+                            <span class="font-mono text-xs text-gray-400">MOD_01</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Cybersecurity & Defense</h3>
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Core security fundamentals focused on threat detection, network reconnaissance, and system hardening.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Network Security</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Wireshark</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Nmap</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Kali Linux</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Vulnerability Assessment</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">OWASP Top 10</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Programming & Scripting -->
+                <div class="neon-card rounded-xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#080808] border border-[#E50914] flex items-center justify-center shadow-red-glow-sm">
+                                <i class="fa-solid fa-code text-[#E50914] text-xl"></i>
+                            </div>
+                            <span class="font-mono text-xs text-gray-400">MOD_02</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Development & Scripting</h3>
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Building automation scripts, web interfaces, and secure backend logic for modern IT workflows.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Python</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Bash Scripting</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">HTML5 / CSS3</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">JavaScript</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">SQL</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Git & GitHub</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Systems & Infrastructure -->
+                <div class="neon-card rounded-xl p-7 flex flex-col justify-between reveal">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-[#080808] border border-[#E50914] flex items-center justify-center shadow-red-glow-sm">
+                                <i class="fa-solid fa-network-wired text-[#E50914] text-xl"></i>
+                            </div>
+                            <span class="font-mono text-xs text-gray-400">MOD_03</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-3">Systems & Networking</h3>
+                        <p class="text-sm text-gray-300 mb-6 leading-relaxed">
+                            Configuring and troubleshooting operating systems, network architectures, and virtualized labs.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Linux Administration</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">TCP/IP & DNS</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">Firewalls & UFW</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">VirtualBox / VMware</span>
+                        <span class="px-3 py-1.5 rounded-md bg-[#080808] border border-white/10 hover:border-[#E50914] text-xs font-mono text-gray-200 transition-colors">SSH Hardening</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-20 sm:py-28 relative border-t border-[#252525]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header & Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6 reveal">
+                <div>
+                    <span class="font-mono text-xs sm:text-sm text-[#E50914] tracking-widest uppercase block mb-2">
+                        03 // DEPLOYED OPERATIONS
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                        Featured <span class="text-[#E50914]">Projects</span>
+                    </h2>
+                    <div class="w-20 h-1 bg-[#E50914] mt-4 rounded-full shadow-red-glow-sm"></div>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-[#E50914] text-white border border-[#E50914] shadow-red-glow-sm transition-all">
+                        ALL_FILES
+                    </button>
+                    <button data-filter="security" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-[#252525] text-gray-300 border border-white/10 hover:border-[#E50914] hover:text-white transition-all">
+                        CYBERSECURITY
+                    </button>
+                    <button data-filter="dev" class="filter-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold bg-[#252525] text-gray-300 border border-white/10 hover:border-[#E50914] hover:text-white transition-all">
+                        DEVELOPMENT
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projects-grid">
+                
+                <!-- Project 1 -->
+                <article class="project-card neon-card rounded-xl overflow-hidden flex flex-col justify-between reveal" data-category="security">
+                    <div>
+                        <!-- Top Terminal Accent Bar -->
+                        <div class="px-6 py-3 bg-[#161616] border-b border-white/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-[#E50914] font-semibold">PRJ-01 // NETWORK_RECON</span>
+                            <span class="px-2.5 py-0.5 rounded bg-[#E50914]/15 border border-[#E50914]/40 font-mono text-[11px] text-white">Python</span>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fa-solid fa-radar text-[#E50914] text-xl"></i>
+                                <h3 class="text-xl font-bold text-white">NetRecon Port & Service Scanner</h3>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                                A multi-threaded command-line network scanner built in Python to identify open TCP ports, grab service banners, and flag potentially insecure exposed services on local lab networks.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">Python Sockets</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">TCP/IP</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">Banner Grabbing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between">
+                        <button onclick="openProjectModal('netrecon')" class="font-mono text-xs font-semibold text-white hover:text-[#E50914] flex items-center gap-2 transition-colors">
+                            <span>INSPECT ARCHITECTURE</span>
+                            <i class="fa-solid fa-arrow-right text-[#E50914]"></i>
+                        </button>
+                        <a href="#contact" class="text-gray-400 hover:text-white text-sm transition-colors" title="Request Source Demo">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card neon-card rounded-xl overflow-hidden flex flex-col justify-between reveal" data-category="security">
+                    <div>
+                        <div class="px-6 py-3 bg-[#161616] border-b border-white/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-[#E50914] font-semibold">PRJ-02 // SYS_HARDENING</span>
+                            <span class="px-2.5 py-0.5 rounded bg-[#E50914]/15 border border-[#E50914]/40 font-mono text-[11px] text-white">Bash / Linux</span>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fa-solid fa-terminal text-[#E50914] text-xl"></i>
+                                <h3 class="text-xl font-bold text-white">Linux Server Hardening Automation</h3>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                                An automated Bash security baseline script for Debian/Ubuntu servers that configures UFW firewall policies, disables root SSH login, enforces password policies, and audits file permissions.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">Bash</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">UFW Firewall</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">SSH Config</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between">
+                        <button onclick="openProjectModal('hardening')" class="font-mono text-xs font-semibold text-white hover:text-[#E50914] flex items-center gap-2 transition-colors">
+                            <span>INSPECT ARCHITECTURE</span>
+                            <i class="fa-solid fa-arrow-right text-[#E50914]"></i>
+                        </button>
+                        <a href="#contact" class="text-gray-400 hover:text-white text-sm transition-colors" title="Request Source Demo">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card neon-card rounded-xl overflow-hidden flex flex-col justify-between reveal" data-category="security">
+                    <div>
+                        <div class="px-6 py-3 bg-[#161616] border-b border-white/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-[#E50914] font-semibold">PRJ-03 // CRYPTO_AUDIT</span>
+                            <span class="px-2.5 py-0.5 rounded bg-[#E50914]/15 border border-[#E50914]/40 font-mono text-[11px] text-white">JavaScript</span>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fa-solid fa-key text-[#E50914] text-xl"></i>
+                                <h3 class="text-xl font-bold text-white">Password Entropy & Hash Verifier</h3>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                                Client-side security utility that calculates Shannon entropy, estimates brute-force crack times, checks against common pattern weaknesses, and generates SHA-256 cryptographic hashes locally.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">Web Crypto API</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">SHA-256</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">Entropy Math</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between">
+                        <button onclick="openProjectModal('entropy')" class="font-mono text-xs font-semibold text-white hover:text-[#E50914] flex items-center gap-2 transition-colors">
+                            <span>INSPECT ARCHITECTURE</span>
+                            <i class="fa-solid fa-arrow-right text-[#E50914]"></i>
+                        </button>
+                        <a href="#contact" class="text-gray-400 hover:text-white text-sm transition-colors" title="Request Source Demo">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card neon-card rounded-xl overflow-hidden flex flex-col justify-between reveal" data-category="dev">
+                    <div>
+                        <div class="px-6 py-3 bg-[#161616] border-b border-white/10 flex items-center justify-between">
+                            <span class="font-mono text-xs text-[#E50914] font-semibold">PRJ-04 // SECURE_WEB</span>
+                            <span class="px-2.5 py-0.5 rounded bg-[#E50914]/15 border border-[#E50914]/40 font-mono text-[11px] text-white">Full-Stack</span>
+                        </div>
+                        <div class="p-6 sm:p-7">
+                            <div class="flex items-center gap-3 mb-3">
+                                <i class="fa-solid fa-database text-[#E50914] text-xl"></i>
+                                <h3 class="text-xl font-bold text-white"> Asset & Lab Inventory Portal</h3>
+                            </div>
+                            <p class="text-sm text-gray-300 leading-relaxed mb-5">
+                                A responsive IT laboratory inventory web application featuring role-based access control, parameterized SQL queries to prevent SQL injection, and audit logging for hardware checkouts.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">HTML / Tailwind</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">SQL</span>
+                                <span class="px-2.5 py-1 rounded bg-[#080808] text-xs font-mono text-gray-300 border border-white/10">RBAC Security</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 bg-[#1a1a1a] border-t border-white/10 flex items-center justify-between">
+                        <button onclick="openProjectModal('inventory')" class="font-mono text-xs font-semibold text-white hover:text-[#E50914] flex items-center gap-2 transition-colors">
+                            <span>INSPECT ARCHITECTURE</span>
+                            <i class="fa-solid fa-arrow-right text-[#E50914]"></i>
+                        </button>
+                        <a href="#contact" class="text-gray-400 hover:text-white text-sm transition-colors" title="Request Source Demo">
+                            <i class="fa-brands fa-github text-lg"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-28 bg-[#0c0c0c] border-t border-[#252525] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="mb-14 reveal">
+                <span class="font-mono text-xs sm:text-sm text-[#E50914] tracking-widest uppercase block mb-2">
+                    04 // ESTABLISH CONNECTION
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+                    Contact <span class="text-[#E50914]">Me</span>
+                </h2>
+                <div class="w-20 h-1 bg-[#E50914] mt-4 rounded-full shadow-red-glow-sm"></div>
+            </div>
+
+            <div class="max-w-2xl space-y-6 reveal">
+                <p class="text-gray-300 text-base leading-relaxed">
+                    Interested in collaborating on IT projects, discussing cybersecurity concepts, or connecting regarding internship and learning opportunities? Reach out through any of the channels below.
+                </p>
+
+                <div class="space-y-4">
+                    <!-- Channel 2: Facebook Official Profile -->
+                    <a href="https://www.facebook.com/mathewgabriel.velasco.1" target="_blank" rel="noopener noreferrer" class="neon-card rounded-xl p-4 flex items-center justify-between block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center">
+                                <i class="fa-brands fa-facebook-f text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-gray-400 uppercase">SOCIAL_UPLINK // FACEBOOK</p>
+                                <p class="text-sm font-medium text-white">mathewgabriel.velasco.1</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 text-xs"></i>
+                    </a>
+
+                    <!-- Channel 3: GitHub -->
+                    <a href="https://github.com/Mathew101Q" target="_blank" rel="noopener noreferrer" class="neon-card rounded-xl p-4 flex items-center justify-between block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center">
+                                <i class="fa-brands fa-github text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-gray-400 uppercase">CODE_REPOSITORY</p>
+                                <p class="text-sm font-medium text-white">github.com/Mathew101Q</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 text-xs"></i>
+                    </a>
+
+                    <!-- Channel 4: LinkedIn -->
+                    <a href="#contact" onclick="showToast('LinkedIn profile link ready for customization.'); return false;" class="neon-card rounded-xl p-4 flex items-center justify-between block">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-[#080808] border border-[#E50914]/50 flex items-center justify-center">
+                                <i class="fa-brands fa-linkedin-in text-[#E50914] text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-mono text-[11px] text-gray-400 uppercase">PROFESSIONAL_NETWORK</p>
+                                <p class="text-sm font-medium text-white">Mathew Gabriel V. Molato</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-gray-400 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#080808] border-t border-[#252525] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-[#E50914]"></span>
+                <span class="font-mono text-xs sm:text-sm text-gray-300">
+                    &copy; <span id="current-year"></span> <strong class="text-white">Mathew Gabriel V. Molato</strong>. All Rights Reserved.
+                </span>
+            </div>
+            <div class="flex items-center gap-5">
+                <a href="https://www.facebook.com/mathewgabriel.velasco.1" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#E50914] transition-colors flex items-center gap-2 font-mono text-xs">
+                    <i class="fa-brands fa-facebook"></i>
+                    <span>Facebook</span>
+                </a>
+                <span class="text-[#252525]">|</span>
+                <p class="font-mono text-xs text-gray-400">
+                    IT <span class="text-[#E50914]">|</span> CYBERSECURITY ENTHUSIAST
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#141414] border border-[#E50914] rounded-xl max-w-xl w-full p-6 sm:p-8 shadow-red-glow relative">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-[#252525] text-gray-300 hover:text-white hover:bg-[#E50914] flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-tag" class="font-mono text-xs text-[#E50914] uppercase tracking-wider block mb-2"></span>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-4"></h3>
+            <p id="modal-desc" class="text-sm text-gray-300 leading-relaxed mb-5"></p>
+            <div class="bg-[#080808] border border-[#252525] rounded-lg p-4 mb-6">
+                <p class="font-mono text-xs text-[#E50914] mb-2">// KEY SECURITY & TECHNICAL HIGHLIGHTS</p>
+                <ul id="modal-highlights" class="space-y-2 text-xs sm:text-sm text-gray-300 list-disc list-inside"></ul>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeProjectModal()" class="neon-btn-secondary px-5 py-2.5 rounded-lg font-mono text-xs font-semibold">
+                    CLOSE_TERMINAL
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM NOTIFICATION TOAST ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#252525] border border-[#E50914] text-white px-5 py-3.5 rounded-lg shadow-red-glow flex items-center gap-3">
+            <i class="fa-solid fa-circle-check text-[#E50914]"></i>
+            <span id="toast-message" class="font-mono text-xs sm:text-sm">Notification</span>
+        </div>
+    </div>
+
+    <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = document.getElementById('mobile-menu-icon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-xmark');
+            } else {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuIcon.classList.remove('fa-xmark');
+                mobileMenuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // Project Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Reset active styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-[#E50914]', 'text-white', 'border-[#E50914]', 'shadow-red-glow-sm');
+                    b.classList.add('bg-[#252525]', 'text-gray-300', 'border-white/10');
+                });
+                // Set active style on clicked button
+                btn.classList.remove('bg-[#252525]', 'text-gray-300', 'border-white/10');
+                btn.classList.add('bg-[#E50914]', 'text-white', 'border-[#E50914]', 'shadow-red-glow-sm');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Project Details Modal Data & Functions
+        const projectData = {
+            netrecon: {
+                tag: 'PRJ-01 // NETWORK RECONNAISSANCE',
+                title: 'NetRecon Port & Service Scanner',
+                desc: 'Designed to help IT and network administrators audit local subnets for active hosts and open TCP ports. Uses concurrent threading for rapid scanning and clean CLI reporting.',
+                highlights: [
+                    'Asynchronous socket connections for fast port enumeration.',
+                    'Banner grabbing to identify running daemon versions.',
+                    'JSON/TXT report export for vulnerability documentation.'
+                ]
+            },
+            hardening: {
+                tag: 'PRJ-02 // SYSTEM HARDENING',
+                title: 'Linux Server Hardening Automation',
+                desc: 'A modular shell script built to enforce CIS-inspired security configurations on fresh Linux virtual machines, eliminating repetitive manual setup errors.',
+                highlights: [
+                    'Automated UFW firewall configuration with default-deny incoming rules.',
+                    'Hardens /etc/ssh/sshd_config to block root login and enforce key-based auth.',
+                    'Configures automatic security updates and logs all system changes.'
+                ]
+            },
+            entropy: {
+                tag: 'PRJ-03 // CRYPTOGRAPHIC UTILITY',
+                title: 'Password Entropy & Hash Verifier',
+                desc: 'A zero-backend browser security tool demonstrating client-side cryptography and password strength evaluation without transmitting sensitive strings over the network.',
+                highlights: [
+                    'Real-time Shannon entropy bit calculation and crack-time estimation.',
+                    'Native browser SubtleCrypto SHA-256 hash generation.',
+                    'Detects keyboard walks, dictionary patterns, and repeated sequences.'
+                ]
+            },
+            inventory: {
+                tag: 'PRJ-04 // SECURE WEB APPLICATION',
+                title: ' Asset & Lab Inventory Portal',
+                desc: 'Built with secure coding practices to track lab routers, switches, and workstations across academic IT departments.',
+                highlights: [
+                    'Strict input sanitization and parameterized SQL queries against SQLi.',
+                    'Role-based access control separating viewers from lab admins.',
+                    'Immutable timestamped audit trail for every hardware checkout.'
+                ]
+            }
+        };
+
+        function openProjectModal(key) {
+            const data = projectData[key];
+            if (!data) return;
+            document.getElementById('modal-tag').textContent = data.tag;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+
+            const list = document.getElementById('modal-highlights');
+            list.innerHTML = '';
+            data.highlights.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Close modal on backdrop click
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+
+        // Toast Notification System (Replaces alert())
+        let toastTimeout;
+        function showToast(message) {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3400);
+        }
+
+        // Copy Email Helper using execCommand for iframe compatibility
+        function copyEmail() {
+            const email = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Email address copied to clipboard.');
+        }
+
+        // Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Subtle Digital Network Particle Background on Hero Canvas
+        const canvas = document.getElementById('network-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+            initParticles();
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(Math.floor((canvas.width * canvas.height) / 18000), 65);
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    radius: Math.random() * 1.8 + 1
+                });
+            }
+        }
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                // Draw red node
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(229, 9, 20, 0.75)';
+                ctx.fill();
+
+                // Connect nearby nodes
+                for (let j = i + 1; j < particles.length; j++) {
+                    const p2 = particles[j];
+                    const dx = p.x - p2.x;
+                    const dy = p.y - p2.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 135) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(229, 9, 20, ${0.22 * (1 - dist / 135)})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNetwork);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            animateNetwork();
+        });
+    </script>
+</body>
+</html>
+
+```
